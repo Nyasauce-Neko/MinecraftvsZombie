@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://1tpnvk5iskw1"]
+
+[ext_resource type="PackedScene" uid="uid://citdgmpxmn8x7" path="res://objects/slot/indicator.tscn" id="1_ohjli"]
+[ext_resource type="PackedScene" uid="uid://dqfp58swwwf7a" path="res://objects/slot/card.tscn" id="1_wej23"]
+[ext_resource type="PackedScene" uid="uid://bduky5cq2r3b7" path="res://objects/slot/spade.tscn" id="3_h76vp"]
+
+[node name="SlotBase" type="CanvasLayer" unique_id=1163745819]
+
+[node name="PlantSlots" type="HBoxContainer" parent="." unique_id=308352082]
+anchors_preset = -1
+anchor_right = 0.9
+offset_right = -232.3999
+offset_bottom = 135.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="Indicator" parent="PlantSlots" unique_id=825825788 instance=ExtResource("1_ohjli")]
+layout_mode = 2
+
+[node name="Card1" parent="PlantSlots" unique_id=645076250 instance=ExtResource("1_wej23")]
+layout_mode = 2
+id = &"mvz:peashooter"
+number = 1
+
+[node name="Card2" parent="PlantSlots" unique_id=484154471 instance=ExtResource("1_wej23")]
+layout_mode = 2
+id = &"mvz:moonlight_shroom"
+number = 2
+
+[node name="Card3" parent="PlantSlots" unique_id=2031490940 instance=ExtResource("1_wej23")]
+layout_mode = 2
+id = &"mvz:sunflower"
+number = 3
+
+[node name="Card4" parent="PlantSlots" unique_id=969471110 instance=ExtResource("1_wej23")]
+layout_mode = 2
+id = &"mvz:wallnut"
+number = 4
+
+[node name="Card5" parent="PlantSlots" unique_id=1339757610 instance=ExtResource("1_wej23")]
+layout_mode = 2
+id = &"mvz:potato_mine"
+number = 5
+
+[node name="Card6" parent="PlantSlots" unique_id=2023543252 instance=ExtResource("1_wej23")]
+layout_mode = 2
+id = &"mvz:snow_peashooter"
+number = 6
+
+[node name="Card7" parent="PlantSlots" unique_id=1113393323 instance=ExtResource("1_wej23")]
+layout_mode = 2
+id = &"mvz:chomper"
+number = 7
+
+[node name="Card8" parent="PlantSlots" unique_id=430423743 instance=ExtResource("1_wej23")]
+layout_mode = 2
+id = &"mvz:repeater"
+number = 8
+
+[node name="Card9" parent="PlantSlots" unique_id=609182594 instance=ExtResource("1_wej23")]
+layout_mode = 2
+id = &"mvz:puff_shroom"
+number = 9
+
+[node name="Card10" parent="PlantSlots" unique_id=351946462 instance=ExtResource("1_wej23")]
+layout_mode = 2
+id = &"mvz:buckethead"
+number = 10
+
+[node name="Spade" parent="PlantSlots" unique_id=603295161 instance=ExtResource("3_h76vp")]
+layout_mode = 2
+
+[editable path="PlantSlots/Indicator"]
+[editable path="PlantSlots/Card1"]
+[editable path="PlantSlots/Card2"]
+[editable path="PlantSlots/Card3"]
+[editable path="PlantSlots/Card4"]
+[editable path="PlantSlots/Card5"]
+[editable path="PlantSlots/Card6"]
+[editable path="PlantSlots/Card7"]
+[editable path="PlantSlots/Card8"]
+[editable path="PlantSlots/Card9"]
+[editable path="PlantSlots/Card10"]
+[editable path="PlantSlots/Spade"]

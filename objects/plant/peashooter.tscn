@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bplwkslemp6ok"]
+
+[ext_resource type="Script" uid="uid://cgqe7y7c1s4sq" path="res://behaviors/plant/peashooter.gd" id="1_k3oip"]
+[ext_resource type="Texture2D" uid="uid://cly30q0q0tm1a" path="res://assets/textures/plants/peashooter/1.png" id="2_rsgya"]
+[ext_resource type="Texture2D" uid="uid://dcdbxlh6rqmne" path="res://assets/textures/plants/peashooter/0.png" id="3_ur6ir"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aqk2v"]
+size = Vector2(80, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2r0cx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_rsgya")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ur6ir")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Peashooter" type="StaticBody2D" unique_id=632539446]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_k3oip")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=937757496]
+shape = SubResource("RectangleShape2D_aqk2v")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1641262474]
+scale = Vector2(0.25, 0.25)
+sprite_frames = SubResource("SpriteFrames_2r0cx")
+frame = 1
+frame_progress = 1.0
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=380174762]
+target_position = Vector2(2560, 0)
+collision_mask = 0

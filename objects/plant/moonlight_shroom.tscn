@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bhf7py2y8i2y7"]
+
+[ext_resource type="Script" uid="uid://ixo2poc7tnjv" path="res://behaviors/plant/moonlight_shroom.gd" id="1_digg0"]
+[ext_resource type="Texture2D" uid="uid://ce8ym3grolsgr" path="res://assets/textures/plants/moonlight_shroom/0.png" id="2_digg0"]
+[ext_resource type="Texture2D" uid="uid://044plgot001j" path="res://assets/textures/plants/moonlight_shroom/1.png" id="3_q0ofj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aqk2v"]
+size = Vector2(80, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2r0cx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_digg0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_q0ofj")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="MoonlightShroom" type="StaticBody2D" unique_id=632539446]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_digg0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=937757496]
+shape = SubResource("RectangleShape2D_aqk2v")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=197019103]
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("SpriteFrames_2r0cx")
+offset = Vector2(0, 32)

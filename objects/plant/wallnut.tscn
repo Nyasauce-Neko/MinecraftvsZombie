@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://l1e4rqnet16q"]
+
+[ext_resource type="Script" uid="uid://bcqtnq4glgfnd" path="res://behaviors/plant/wallnut.gd" id="1_a2vub"]
+[ext_resource type="Texture2D" uid="uid://q6ivdqqdera6" path="res://assets/textures/plants/wallnut/0.png" id="2_nyoix"]
+[ext_resource type="Texture2D" uid="uid://c5na6t1xwyfne" path="res://assets/textures/plants/wallnut/1.png" id="3_ja2vm"]
+[ext_resource type="Texture2D" uid="uid://blyrnmlo2bq2r" path="res://assets/textures/plants/wallnut/2.png" id="4_t8rj0"]
+[ext_resource type="Texture2D" uid="uid://csv3ot765clck" path="res://assets/textures/plants/wallnut/3.png" id="5_rtllx"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bd27t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_nyoix")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ja2vm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_t8rj0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_rtllx")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 0.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aqk2v"]
+size = Vector2(80, 80)
+
+[node name="Wallnut" type="StaticBody2D" unique_id=632539446]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_a2vub")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1447759776]
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("SpriteFrames_bd27t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=937757496]
+shape = SubResource("RectangleShape2D_aqk2v")

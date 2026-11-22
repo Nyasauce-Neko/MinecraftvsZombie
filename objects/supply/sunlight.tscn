@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://ebmiea82jn0y"]
+
+[ext_resource type="Texture2D" uid="uid://c4fm2jee4a7ln" path="res://assets/textures/supplies/sunlight.png" id="1_8j0pb"]
+[ext_resource type="Script" uid="uid://bgj0yfulqdpic" path="res://behaviors/supply/sunlight.gd" id="1_ls77i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bd27t"]
+size = Vector2(80, 80)
+
+[node name="Supply" type="Area2D" unique_id=2114514862]
+script = ExtResource("1_ls77i")
+value = 25
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=89325894]
+scale = Vector2(5, 5)
+texture = ExtResource("1_8j0pb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=960350886]
+shape = SubResource("RectangleShape2D_bd27t")

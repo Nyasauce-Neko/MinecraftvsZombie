@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://d0w2vbnphjvyt"]
+
+[ext_resource type="Texture2D" uid="uid://d1djr535abwmf" path="res://assets/textures/gui/backgrounds/more.png" id="1_m387w"]
+[ext_resource type="LabelSettings" uid="uid://c0bua8f1cs3gv" path="res://assets/resources/texts/button/little_games.tres" id="2_7xqdl"]
+[ext_resource type="LabelSettings" uid="uid://d0xweufpgr4x2" path="res://assets/resources/texts/button/lucky_pots.tres" id="3_2wm7r"]
+[ext_resource type="LabelSettings" uid="uid://8ryboqgu2ja8" path="res://assets/resources/texts/button/i_zombie.tres" id="4_k0gqn"]
+[ext_resource type="LabelSettings" uid="uid://cls4hmwtj60pc" path="res://assets/resources/texts/button/survival.tres" id="5_4fj1v"]
+[ext_resource type="LabelSettings" uid="uid://bv2ucbkr5314y" path="res://assets/resources/texts/button/i_zombie_adventure.tres" id="6_cj3i2"]
+[ext_resource type="Texture2D" uid="uid://d4fno70k10uvt" path="res://assets/textures/gui/texts/debug_tools.png" id="7_4fj1v"]
+
+[node name="Control" type="Control" unique_id=1663003]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1948989267]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_m387w")
+
+[node name="LittleGames" type="Label" parent="." unique_id=620923828]
+layout_mode = 0
+offset_left = 485.0
+offset_top = 605.0
+offset_right = 626.0
+offset_bottom = 674.0
+text = "Little Games"
+label_settings = ExtResource("2_7xqdl")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="LittleGames" unique_id=1244569997]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="LuckyPots" type="Label" parent="." unique_id=51207453]
+layout_mode = 0
+offset_left = 626.0
+offset_top = 605.0
+offset_right = 763.0
+offset_bottom = 674.0
+text = "Lucky Pots"
+label_settings = ExtResource("3_2wm7r")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="LuckyPots" unique_id=45334838]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="IZombie" type="Label" parent="." unique_id=452423060]
+layout_mode = 0
+offset_left = 762.0
+offset_top = 605.0
+offset_right = 909.0
+offset_bottom = 674.0
+text = "I Zombie"
+label_settings = ExtResource("4_k0gqn")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="IZombie" unique_id=1664605092]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="Survival" type="Label" parent="." unique_id=1355863729]
+layout_mode = 0
+offset_left = 909.0
+offset_top = 605.0
+offset_right = 1043.0
+offset_bottom = 674.0
+text = "Survival"
+label_settings = ExtResource("5_4fj1v")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Survival" unique_id=493680229]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="IZombieA" type="Label" parent="." unique_id=916892103]
+layout_mode = 0
+offset_left = 1124.0
+offset_top = 636.0
+offset_right = 1300.0
+offset_bottom = 724.0
+text = "I Zombie
+Adventure"
+label_settings = ExtResource("6_cj3i2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="IZombieA" unique_id=886173820]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="DebugTools" type="TextureRect" parent="." unique_id=1410211916]
+layout_mode = 0
+offset_left = 236.0
+offset_top = 636.0
+offset_right = 411.0
+offset_bottom = 724.0
+texture = ExtResource("7_4fj1v")
+
+[node name="Button" type="Button" parent="DebugTools" unique_id=928439988]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 880.0
+offset_top = -1.0
+offset_right = 880.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true

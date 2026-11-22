@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://b0750lakl2pxw"]
+
+[ext_resource type="Script" uid="uid://do4djhygci12p" path="res://behaviors/root/classes/card_data.gd" id="1_tsuqo"]
+
+[resource]
+script = ExtResource("1_tsuqo")
+type = 1
+rarity = 1
+cost = 75
+cd_from0 = true
+metadata/_custom_type_script = "uid://do4djhygci12p"

@@ -1,0 +1,18 @@
+[gd_resource type="TileSet" format=3 uid="uid://dbi70ai8xjq3i"]
+
+[ext_resource type="Texture2D" uid="uid://b2hkhxv2j53g3" path="res://assets/textures/levelset/scene/maptiles/grassland/tile.png" id="1_filc8"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_filc8"]
+texture = ExtResource("1_filc8")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+
+[resource]
+sources/0 = SubResource("TileSetAtlasSource_filc8")

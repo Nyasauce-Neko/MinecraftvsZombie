@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c4iri7vckqmx8"]
+
+[ext_resource type="Script" uid="uid://cv4y036ksbc88" path="res://behaviors/others/lines/red_line.gd" id="1_786um"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_2r0cx"]
+normal = Vector2(1, 0)
+
+[node name="RedLine" type="Area2D" unique_id=1138398345]
+visible = false
+script = ExtResource("1_786um")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=118653563]
+shape = SubResource("WorldBoundaryShape2D_2r0cx")

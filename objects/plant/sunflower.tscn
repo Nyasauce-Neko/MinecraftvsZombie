@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dtd2kdl0614h"]
+
+[ext_resource type="Texture2D" uid="uid://c3ntd242bn4hw" path="res://assets/textures/plants/sunflower.png" id="1_02r4b"]
+[ext_resource type="Script" uid="uid://dyeb14mt0fff2" path="res://behaviors/plant/sunflower.gd" id="1_stufn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aqk2v"]
+size = Vector2(80, 80)
+
+[node name="Sunflower" type="StaticBody2D" unique_id=632539446]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_stufn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=937757496]
+shape = SubResource("RectangleShape2D_aqk2v")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=212785416]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_02r4b")

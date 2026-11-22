@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://lwew78t4r8fg"]
+
+[ext_resource type="Script" uid="uid://0bwrhyu0sss8" path="res://behaviors/others/boundary.gd" id="1_tdk68"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_64fos"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_y17hg"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_o85au"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jojhj"]
+
+[node name="Boundary" type="Area2D" unique_id=1236588700]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_tdk68")
+
+[node name="RightBorder" type="CollisionShape2D" parent="." unique_id=985701483]
+shape = SubResource("WorldBoundaryShape2D_64fos")
+
+[node name="LeftBorder" type="CollisionShape2D" parent="." unique_id=848947069]
+shape = SubResource("WorldBoundaryShape2D_y17hg")
+
+[node name="TopBorder" type="CollisionShape2D" parent="." unique_id=285609773]
+shape = SubResource("WorldBoundaryShape2D_o85au")
+
+[node name="BottomBorder" type="CollisionShape2D" parent="." unique_id=885587796]
+shape = SubResource("WorldBoundaryShape2D_jojhj")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

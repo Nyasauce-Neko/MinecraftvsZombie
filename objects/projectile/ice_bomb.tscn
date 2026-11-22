@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://didar3176x5ay"]
+
+[ext_resource type="Script" uid="uid://c1grkpah13ms3" path="res://behaviors/projectile/ice_bomb.gd" id="1_h20xo"]
+[ext_resource type="Texture2D" uid="uid://dfijrxc05nssl" path="res://assets/textures/projectiles/ice_bomb.png" id="2_h20xo"]
+[ext_resource type="Texture2D" uid="uid://o288uhj2otxl" path="res://assets/textures/particles/snow.png" id="3_j3e3j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2ndhl"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4us5e"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2r0cx"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 200.0
+initial_velocity_max = 200.0
+radial_velocity_min = -2.2351742e-05
+radial_velocity_max = -2.2351742e-05
+gravity = Vector3(0, 0, 0)
+scale_min = 2.0
+scale_max = 2.0
+anim_offset_max = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2r0cx"]
+size = Vector2(384, 384)
+
+[node name="Area2D" type="Area2D" unique_id=1542148239]
+script = ExtResource("1_h20xo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=674893996]
+shape = SubResource("RectangleShape2D_2ndhl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=684517630]
+scale = Vector2(2, 2)
+texture = ExtResource("2_h20xo")
+
+[node name="Particles2D" type="GPUParticles2D" parent="." unique_id=1193521983]
+material = SubResource("CanvasItemMaterial_4us5e")
+emitting = false
+texture = ExtResource("3_j3e3j")
+lifetime = 0.2
+process_material = SubResource("ParticleProcessMaterial_2r0cx")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=511035509]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1718092723]
+shape = SubResource("RectangleShape2D_2r0cx")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=605368858]
+material = SubResource("CanvasItemMaterial_4us5e")
+emitting = false
+amount = 128
+texture = ExtResource("3_j3e3j")
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_2r0cx")

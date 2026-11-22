@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cx35f3w3ti5eo"]
+
+[ext_resource type="Texture2D" uid="uid://blng2g0tdvthh" path="res://assets/textures/others/dialog_box.png" id="1_qu3nh"]
+[ext_resource type="LabelSettings" uid="uid://cqkh7n0p0h6ot" path="res://assets/resources/texts/dialog.tres" id="2_gkbde"]
+
+[node name="DialogBox" type="NinePatchRect" unique_id=1970223346]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -384.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("1_qu3nh")
+patch_margin_left = 24
+patch_margin_top = 32
+patch_margin_right = 24
+patch_margin_bottom = 32
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Label" type="Label" parent="." unique_id=1760090571]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 64.0
+offset_bottom = 47.0
+text = "111111111111"
+label_settings = ExtResource("2_gkbde")

@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://bduky5cq2r3b7"]
+
+[ext_resource type="Script" uid="uid://dus1qxy3ivrn2" path="res://behaviors/slot/spade.gd" id="1_2hdol"]
+[ext_resource type="Texture2D" uid="uid://bmhn81j5ea6oq" path="res://assets/textures/slots/cards/blue.png" id="2_rvtrb"]
+[ext_resource type="Texture2D" uid="uid://d1rfxaoxhcwdo" path="res://assets/textures/slots/spade.png" id="3_rvtrb"]
+[ext_resource type="Texture2D" uid="uid://d0fboflpblmmb" path="res://assets/textures/slots/titles/blue.png" id="4_ibj3e"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_bfrrp"]
+line_spacing = 0.0
+font_size = 20
+font_color = Color(1, 0, 0, 1)
+outline_color = Color(1, 0, 0, 1)
+
+[node name="Spade" type="Button" unique_id=603295161]
+offset_right = 100.0
+offset_bottom = 135.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+flat = true
+script = ExtResource("1_2hdol")
+number = -1
+metadata/_custom_type_script = "uid://bcp1uvmhxrqjt"
+
+[node name="CardBase" type="TextureRect" parent="." unique_id=352646881]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -62.5
+offset_right = 45.0
+offset_bottom = 62.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_rvtrb")
+expand_mode = 4
+
+[node name="Content" type="TextureRect" parent="CardBase" unique_id=710745690]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.43600002
+anchor_right = 0.5
+anchor_bottom = 0.43600002
+offset_left = -40.0
+offset_top = -40.500004
+offset_right = 40.0
+offset_bottom = 39.499996
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_rvtrb")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Title" type="TextureRect" parent="CardBase" unique_id=515257645]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 12.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("4_ibj3e")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Count" type="Label" parent="CardBase" unique_id=1793414043]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_bfrrp")
+horizontal_alignment = 1
+vertical_alignment = 1
+justification_flags = 131

@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://dy0n3rxibsdqx"]
+
+[ext_resource type="Script" uid="uid://251yehi2ltcf" path="res://behaviors/gui/welcome.gd" id="1_0kvjd"]
+[ext_resource type="Texture2D" uid="uid://bito1vo0dtev1" path="res://assets/textures/gui/backgrounds/welcome.png" id="1_jskir"]
+[ext_resource type="Texture2D" uid="uid://bi00xagjo2sgp" path="res://assets/textures/gui/texts/title.png" id="3_0kvjd"]
+[ext_resource type="Texture2D" uid="uid://cefv5g5l7gfck" path="res://assets/textures/gui/texts/msg.png" id="3_aucbs"]
+[ext_resource type="LabelSettings" uid="uid://bhgdhkt1xpyt3" path="res://assets/resources/texts/welcome.tres" id="5_pvhu5"]
+
+[node name="Control" type="Control" unique_id=191599158]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0kvjd")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1512293046]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_jskir")
+
+[node name="Title" type="TextureRect" parent="TextureRect" unique_id=732273992]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -8.0
+offset_right = 8.0
+offset_bottom = 200.0
+grow_horizontal = 2
+texture = ExtResource("3_0kvjd")
+expand_mode = 3
+
+[node name="Message" type="TextureRect" parent="TextureRect" unique_id=1095678507]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+texture = ExtResource("3_aucbs")
+
+[node name="Label" type="Label" parent="TextureRect" unique_id=1223382961]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -222.5
+offset_top = -55.0
+offset_right = 222.5
+grow_horizontal = 2
+grow_vertical = 0
+text = "Click anywhere to start
+"
+label_settings = ExtResource("5_pvhu5")
+
+[node name="Button" type="Button" parent="." unique_id=597648868]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true

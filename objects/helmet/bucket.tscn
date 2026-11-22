@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bbuid646o241d"]
+
+[ext_resource type="Script" uid="uid://ci4ugxv2deeqd" path="res://behaviors/helmet/bucket.gd" id="1_exgfj"]
+[ext_resource type="Texture2D" uid="uid://cosqvud0o3rna" path="res://assets/textures/helmets/buckets/0.png" id="2_jf2vc"]
+[ext_resource type="Texture2D" uid="uid://dwf3oyc42yion" path="res://assets/textures/helmets/buckets/1.png" id="3_lnitc"]
+[ext_resource type="Texture2D" uid="uid://cdqcmjxgv3odu" path="res://assets/textures/helmets/buckets/2.png" id="4_yl11j"]
+[ext_resource type="Texture2D" uid="uid://dvstbyfh3xayp" path="res://assets/textures/helmets/buckets/3.png" id="5_kqqvg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bd27t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_jf2vc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_lnitc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_yl11j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_kqqvg")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 0.0
+}]
+
+[node name="Helmet" type="Node2D" unique_id=1323979168]
+scale = Vector2(0.17, 0.17)
+script = ExtResource("1_exgfj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2069049497]
+sprite_frames = SubResource("SpriteFrames_bd27t")

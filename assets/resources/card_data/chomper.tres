@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cojo6hf17tvip"]
+
+[ext_resource type="Script" uid="uid://do4djhygci12p" path="res://behaviors/root/classes/card_data.gd" id="1_ih8da"]
+
+[resource]
+script = ExtResource("1_ih8da")
+rarity = 1
+terrain_limit = 1
+cost = 150
+cd_time = 7.5
+cd_from0 = true
+plant_type = 1
+metadata/_custom_type_script = "uid://do4djhygci12p"

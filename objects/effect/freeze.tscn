@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c1ga6cjy2wh3b"]
+
+[ext_resource type="Texture2D" uid="uid://kvyy751vivg1" path="res://assets/textures/effects/freeze.png" id="1_q0saq"]
+[ext_resource type="Script" uid="uid://dit6ulhxs6d81" path="res://behaviors/effect/freeze.gd" id="2_op1cc"]
+
+[node name="Freeze" type="Sprite2D" unique_id=1295780652]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_q0saq")
+script = ExtResource("2_op1cc")

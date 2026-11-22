@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dxo2f1mv2i28d"]
+
+[ext_resource type="Script" uid="uid://i0pksg4jiyqe" path="res://behaviors/test/test_world.gd" id="1_jf6ms"]
+
+[node name="TestWorld" type="Node2D" unique_id=783585828]
+script = ExtResource("1_jf6ms")
+sunlight = 500
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1363804026]
+position = Vector2(576, 256)

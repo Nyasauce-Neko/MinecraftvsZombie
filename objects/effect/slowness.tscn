@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b53kumuwx4lt3"]
+
+[ext_resource type="Texture2D" uid="uid://dg05lsv8qv1cx" path="res://assets/textures/effects/slowness.png" id="1_hobm2"]
+[ext_resource type="Script" uid="uid://cr33queq85cwr" path="res://behaviors/effect/slowness.gd" id="2_prcop"]
+
+[node name="Slowness" type="Sprite2D" unique_id=1295780652]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_hobm2")
+script = ExtResource("2_prcop")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1414557734]
+visible = false
+color = Color(0.6313726, 0.7647059, 1, 1)

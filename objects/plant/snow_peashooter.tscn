@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cmh4toorred1t"]
+
+[ext_resource type="Script" uid="uid://sc4sn4aqxim3" path="res://behaviors/plant/snow_peashooter.gd" id="1_50nhn"]
+[ext_resource type="Texture2D" uid="uid://ufw5mfwlvx8p" path="res://assets/textures/plants/snow_peashooter/1.png" id="2_pynyl"]
+[ext_resource type="Texture2D" uid="uid://bly10snc0nk88" path="res://assets/textures/plants/snow_peashooter/0.png" id="3_5jxlo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aqk2v"]
+size = Vector2(80, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2r0cx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_pynyl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_5jxlo")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="SnowPeashooter" type="StaticBody2D" unique_id=632539446]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_50nhn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=937757496]
+shape = SubResource("RectangleShape2D_aqk2v")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=143493293]
+scale = Vector2(0.25, 0.25)
+sprite_frames = SubResource("SpriteFrames_2r0cx")
+frame = 1
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=380174762]
+target_position = Vector2(1280, 0)

@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://cqp26srr2nvw4"]
+
+[ext_resource type="Script" uid="uid://cfi86rt5oy3o4" path="res://behaviors/plant/potato_mine.gd" id="1_joiug"]
+[ext_resource type="Texture2D" uid="uid://bfl6glyvm6gqr" path="res://assets/textures/plants/potato_mine/0.png" id="2_qybq1"]
+[ext_resource type="Texture2D" uid="uid://i44d22t8o7nu" path="res://assets/textures/plants/potato_mine/1.png" id="3_01l2s"]
+[ext_resource type="Texture2D" uid="uid://cuaukil7ne2g3" path="res://assets/textures/particles/explosion.png" id="4_qybq1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jxqws"]
+size = Vector2(80, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2r0cx"]
+size = Vector2(2, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_joiug"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bd27t"]
+size = Vector2(128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bd27t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_qybq1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_01l2s")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 0.0
+}]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_01l2s"]
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 4
+particles_anim_loop = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5ks8u"]
+particle_flag_disable_z = true
+emission_shape = 2
+emission_sphere_radius = 80.0
+gravity = Vector3(0, 0, 0)
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="PotatoMine" type="StaticBody2D" unique_id=632539446]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_joiug")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=937757496]
+shape = SubResource("RectangleShape2D_jxqws")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=2040317569]
+shape = SubResource("RectangleShape2D_2r0cx")
+
+[node name="Fuse" type="Area2D" parent="." unique_id=71911691]
+collision_layer = 0
+collision_mask = 5
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fuse" unique_id=510341555]
+shape = SubResource("RectangleShape2D_joiug")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=797308471]
+collision_layer = 0
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=756788596]
+shape = SubResource("RectangleShape2D_bd27t")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1649278717]
+position = Vector2(0, 20)
+scale = Vector2(0.25, 0.25)
+sprite_frames = SubResource("SpriteFrames_bd27t")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=796638799]
+material = SubResource("CanvasItemMaterial_01l2s")
+emitting = false
+amount = 16
+texture = ExtResource("4_qybq1")
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_5ks8u")
+
+[connection signal="body_entered" from="Fuse" to="." method="_on_fuse_body_entered"]

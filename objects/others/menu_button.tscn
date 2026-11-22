@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bfpjh0yaedaj1"]
+
+[ext_resource type="Texture2D" uid="uid://dkqkr807em6ku" path="res://assets/textures/others/menu.png" id="1_tvcco"]
+[ext_resource type="LabelSettings" uid="uid://cqkh7n0p0h6ot" path="res://assets/resources/texts/dialog.tres" id="2_shcj8"]
+[ext_resource type="Script" uid="uid://cwo7k6gssgyv6" path="res://behaviors/others/menu_button.gd" id="3_shcj8"]
+
+[node name="MenuButton" type="CanvasLayer" unique_id=1655244336]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1850572823]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -160.0
+offset_bottom = 160.0
+grow_horizontal = 0
+texture = ExtResource("1_tvcco")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="TextureRect" unique_id=1588799917]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 60.0
+offset_right = 150.0
+offset_bottom = 160.0
+text = "Menu"
+label_settings = ExtResource("2_shcj8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="TextureRect/Label" unique_id=214313796]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+script = ExtResource("3_shcj8")

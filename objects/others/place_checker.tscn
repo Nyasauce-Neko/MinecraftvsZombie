@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dvswumycak16q"]
+
+[ext_resource type="Script" uid="uid://dudm8cihuc1u2" path="res://behaviors/others/place_checker.gd" id="1_gismq"]
+[ext_resource type="Texture2D" uid="uid://c5ed4n1yl5lr0" path="res://assets/textures/others/place_checker/deny.png" id="2_38rfm"]
+[ext_resource type="Texture2D" uid="uid://o1j85yfwhar6" path="res://assets/textures/others/place_checker/allow.png" id="3_n4q80"]
+[ext_resource type="Texture2D" uid="uid://c806paj3fcj0h" path="res://assets/textures/others/place_checker/spade.png" id="4_n4q80"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4us5e"]
+size = Vector2(100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2r0cx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_38rfm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_n4q80")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_n4q80")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="PlaceChecker" type="Area2D" unique_id=1080001360]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_gismq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1540104946]
+shape = SubResource("RectangleShape2D_4us5e")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=459893189]
+scale = Vector2(8, 8)
+sprite_frames = SubResource("SpriteFrames_2r0cx")

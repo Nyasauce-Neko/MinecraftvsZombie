@@ -1,0 +1,14 @@
+class_name Height
+const ALL:int=63
+const NORMAL:int=14
+const MEDIUM:int=8
+const GROUND:int=2
+const SHORT:int=6
+const SHORT_BULLET:int=4
+const FLYING:int=32
+const UNDERGROUND:int=1
+const MINE:int=7
+const TALL:int=30
+const JUMP:int=16
+const HAND:int=12
+const PHANTOM:int=0

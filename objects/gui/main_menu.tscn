@@ -1,0 +1,183 @@
+[gd_scene format=3 uid="uid://csr5tbc1h2svf"]
+
+[ext_resource type="Script" uid="uid://qx2i7p5r6rdg" path="res://behaviors/gui/main_menu.gd" id="1_px2am"]
+[ext_resource type="Texture2D" uid="uid://lncfknyqswqw" path="res://assets/textures/gui/backgrounds/main.png" id="1_wa0x6"]
+[ext_resource type="LabelSettings" uid="uid://b780lin0454a1" path="res://assets/resources/texts/button/adventure.tres" id="2_mpmtt"]
+[ext_resource type="LabelSettings" uid="uid://dxwap8egtyg7p" path="res://assets/resources/texts/button/adventure_small.tres" id="3_1byq2"]
+[ext_resource type="LabelSettings" uid="uid://boxlp8i77d74" path="res://assets/resources/texts/button/settings.tres" id="3_7tg6m"]
+[ext_resource type="LabelSettings" uid="uid://cjxad5bb8iuyp" path="res://assets/resources/texts/button/shop.tres" id="4_ry4wh"]
+[ext_resource type="LabelSettings" uid="uid://bu3otchxo8tuh" path="res://assets/resources/texts/button/more.tres" id="5_1byq2"]
+[ext_resource type="LabelSettings" uid="uid://bhuwiib3cb4tk" path="res://assets/resources/texts/button/memory.tres" id="6_px2am"]
+[ext_resource type="LabelSettings" uid="uid://d4kqj0tfocd2i" path="res://assets/resources/texts/button/archive.tres" id="7_7tg6m"]
+[ext_resource type="LabelSettings" uid="uid://bu0svw5fxnmmt" path="res://assets/resources/texts/button/archive_name.tres" id="9_i1gfy"]
+
+[node name="Control" type="Control" unique_id=860821284]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_px2am")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=894227161]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_wa0x6")
+
+[node name="Adventure" type="Label" parent="." unique_id=1737223399]
+layout_mode = 0
+offset_left = 776.0
+offset_top = 269.0
+offset_right = 868.0
+offset_bottom = 335.0
+text = "Adventure"
+label_settings = ExtResource("2_mpmtt")
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="Adventure" unique_id=1338688465]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="Label" type="Label" parent="Adventure" unique_id=204531269]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Long-press here"
+label_settings = ExtResource("3_1byq2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Settings" type="Label" parent="." unique_id=727451324]
+layout_mode = 0
+offset_left = 1193.0
+offset_top = 606.0
+offset_right = 1331.0
+offset_bottom = 674.0
+text = "Settings"
+label_settings = ExtResource("3_7tg6m")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Settings" unique_id=1974942161]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="Shop" type="Label" parent="." unique_id=1500830502]
+layout_mode = 0
+offset_left = 1003.0
+offset_top = 585.0
+offset_right = 1118.0
+offset_bottom = 643.0
+text = "Piglin's Shop"
+label_settings = ExtResource("4_ry4wh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Shop" unique_id=1600532862]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="More" type="Label" parent="." unique_id=1547969493]
+layout_mode = 0
+offset_left = 203.0
+offset_top = 604.0
+offset_right = 343.0
+offset_bottom = 674.0
+text = "More Modes"
+label_settings = ExtResource("5_1byq2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="More" unique_id=1848101339]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="Memory" type="Label" parent="." unique_id=76442901]
+layout_mode = 0
+offset_left = 417.0
+offset_top = 585.0
+offset_right = 532.0
+offset_bottom = 643.0
+text = "Memories"
+label_settings = ExtResource("6_px2am")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Memory" unique_id=2087351415]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="Archive" type="Label" parent="." unique_id=1490736343]
+layout_mode = 0
+offset_left = 668.0
+offset_top = 270.0
+offset_right = 760.0
+offset_bottom = 335.0
+text = "Welcome,"
+label_settings = ExtResource("7_7tg6m")
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="Archive" unique_id=420643840]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="Name" type="Label" parent="Archive" unique_id=1020761939]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -11.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Nyasauce_Neko!"
+label_settings = ExtResource("9_i1gfy")
+horizontal_alignment = 1
+vertical_alignment = 1

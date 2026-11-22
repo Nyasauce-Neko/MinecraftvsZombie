@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://dqfp58swwwf7a"]
+
+[ext_resource type="Script" uid="uid://bcp1uvmhxrqjt" path="res://behaviors/slot/card.gd" id="1_avf78"]
+[ext_resource type="Texture2D" uid="uid://c4fm2jee4a7ln" path="res://assets/textures/supplies/sunlight.png" id="2_5bkb6"]
+[ext_resource type="Texture2D" uid="uid://da6nh4bhv2xss" path="res://assets/textures/slots/cooldown/cool_down.png" id="5_avf78"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_bfrrp"]
+line_spacing = 0.0
+font_size = 20
+font_color = Color(0, 0, 0, 1)
+outline_color = Color(1, 0, 0, 1)
+
+[node name="Card" type="Button" unique_id=645076250]
+offset_right = 100.0
+offset_bottom = 135.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+flat = true
+script = ExtResource("1_avf78")
+
+[node name="CardBase" type="TextureRect" parent="." unique_id=352646881]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -62.5
+offset_right = 45.0
+offset_bottom = 62.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 4
+
+[node name="Content" type="TextureRect" parent="CardBase" unique_id=710745690]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.43600002
+anchor_right = 0.5
+anchor_bottom = 0.43600002
+offset_left = -40.0
+offset_top = -40.500004
+offset_right = 40.0
+offset_bottom = 39.499996
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Sunlight" type="TextureRect" parent="CardBase" unique_id=114962502]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -30.0
+offset_top = -30.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("2_5bkb6")
+
+[node name="Title" type="TextureRect" parent="CardBase" unique_id=515257645]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 12.0
+grow_horizontal = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Cost" type="Label" parent="CardBase" unique_id=1793414043]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -30.0
+offset_right = 60.0
+grow_vertical = 0
+text = "0"
+label_settings = SubResource("LabelSettings_bfrrp")
+horizontal_alignment = 1
+vertical_alignment = 1
+justification_flags = 131
+
+[node name="CDAnchor" type="Control" parent="." unique_id=910750533]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -62.5
+offset_right = 45.0
+offset_bottom = 62.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CoolDown" type="TextureProgressBar" parent="CDAnchor" unique_id=1640560134]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.446
+anchor_right = 0.5
+anchor_bottom = 0.446
+offset_left = -50.0
+offset_top = -50.75
+offset_right = 50.0
+offset_bottom = 49.25
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+max_value = 1.0
+step = 0.001
+value = 1.0
+fill_mode = 4
+texture_progress = ExtResource("5_avf78")

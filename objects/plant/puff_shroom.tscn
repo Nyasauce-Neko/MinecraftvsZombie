@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://caiqrkk6kk3lw"]
+
+[ext_resource type="Script" uid="uid://dwodemb4p33sk" path="res://behaviors/plant/puff_shroom.gd" id="1_alswy"]
+[ext_resource type="Texture2D" uid="uid://cx2ria56h3157" path="res://assets/textures/plants/puff_shroom.png" id="1_qt2p6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aqk2v"]
+size = Vector2(80, 80)
+
+[node name="PuffShroom" type="StaticBody2D" unique_id=632539446]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_alswy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=937757496]
+shape = SubResource("RectangleShape2D_aqk2v")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=380174762]
+target_position = Vector2(384, 0)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1338400112]
+scale = Vector2(6, 6)
+texture = ExtResource("1_qt2p6")
+offset = Vector2(0, 3)
