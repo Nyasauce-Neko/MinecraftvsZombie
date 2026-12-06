@@ -3,7 +3,7 @@ extends Area2D
 @export var level:Level
 @export var already_setup:bool=false
 func setup(length:int,height:int) -> void:
-	$RightBorder.shape.distance=GlobalConst.TILE_SIZE*(-length-2)
+	$RightBorder.shape.distance=GlobalConst.TILE_SIZE*(-length-3)
 	$LeftBorder.shape.distance=GlobalConst.TILE_SIZE*(-2)
 	$TopBorder.shape.distance=GlobalConst.TILE_SIZE*(-1)
 	$BottomBorder.shape.distance=GlobalConst.TILE_SIZE*(-height-1)

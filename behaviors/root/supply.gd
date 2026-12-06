@@ -12,13 +12,8 @@ signal collect(value:int)
 @export var animation_jump_height:float
 @export var collected:bool=false
 @export var value:int
-@export var inited:bool=false
 func _on_level_set() -> void:
 	pass
-func _init() -> void:
-	if not inited:
-		init()
-		inited=true
 func init() -> void:
 	pass
 func _ready() -> void:

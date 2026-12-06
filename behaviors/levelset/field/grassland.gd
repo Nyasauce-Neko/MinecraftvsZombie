@@ -1,6 +1,6 @@
 class_name Grassland
 extends MapScene
-func _init() -> void:
+func init() -> void:
 	var v:GlobalConst.Terrain=GlobalConst.Terrain.GRASS
 	var a:Array[MapRow]=[]
 	a.resize(5)

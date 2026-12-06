@@ -16,13 +16,9 @@ extends Area2D
 @export var hit:Array[Combatant]
 @export var target:Combatant=null
 @export var angular_velocity:float
-@export var inited:bool=false
-func _init() -> void:
-	if not inited:
-		init()
-		inited=true
 func init() -> void:
 	collision_layer=Height.PHANTOM
+func _init() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	area_entered.connect(_on_area_entered)

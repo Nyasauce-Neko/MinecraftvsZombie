@@ -14,3 +14,5 @@ signal weather_changed(new:Weather)
 func set_level() -> void:
 	level.height=terrain.size()
 	level.length=terrain[0].terrain.size()
+func init() -> void:
+	pass

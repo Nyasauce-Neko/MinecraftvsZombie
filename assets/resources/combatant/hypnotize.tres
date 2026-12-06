@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ColorMultiply" format=3 uid="uid://brl8gpmf70lw6"]
+
+[ext_resource type="Script" uid="uid://dwosbxkn6ehd3" path="res://behaviors/root/classes/color_modifiers/color_multiply.gd" id="1_a2lig"]
+
+[resource]
+script = ExtResource("1_a2lig")
+modulate = Color(0.7490196, 0.49803922, 1, 1)
+metadata/_custom_type_script = "uid://dwosbxkn6ehd3"

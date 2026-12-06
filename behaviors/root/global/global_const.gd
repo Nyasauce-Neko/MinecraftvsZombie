@@ -12,7 +12,10 @@ const DEFEAT_LINE:String="res://objects/others/lines/defeat_line.tscn"
 const RED_LINE:String="res://objects/others/lines/red_line.tscn"
 const PLACE_CHECKER:String="res://objects/others/place_checker.tscn"
 const SUN:String="res://objects/others/sun.tscn"
-
+const combatant_modulate_modifiers:Dictionary[StringName,String]={
+	&"hypnotize":"res://assets/resources/combatant/hypnotize.tres",
+	&"slowness":"res://assets/resources/combatant/slowness.tres"
+}
 const guis:Dictionary[StringName,String]={
 	&"welcome":"res://objects/gui/welcome.tscn",
 	&"main":"res://objects/gui/main_menu.tscn",

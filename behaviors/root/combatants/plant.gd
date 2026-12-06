@@ -16,7 +16,7 @@ func init() -> void:
 	super.init()
 func detect() -> bool:
 	return not sleeping
-func _ready() -> void:
-	super._ready()
+func ready() -> void:
+	super.ready()
 	if is_mushroom and is_instance_valid(level) and is_instance_valid(level.map_scene) and level.map_scene.weather in MapScene.MUSHROOM_SLEEP:
 		sleeping=true

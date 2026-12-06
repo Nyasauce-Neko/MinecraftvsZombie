@@ -3,6 +3,7 @@ extends Attacker
 func shoot(bullet_id:StringName,fire_offset:Vector2,bulletmotion:Vector2) -> Projectile:
 	if GlobalConst.bullet_scenes.has(bullet_id):
 		var bullet:Projectile=load(GlobalConst.bullet_scenes[bullet_id]).instantiate()
+		bullet.init()
 		bullet.level=level
 		bullet.z_index=level.height+1
 		bullet.position=position+flip_Vector2(fire_offset,fliped)

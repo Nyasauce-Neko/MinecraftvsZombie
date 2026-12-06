@@ -7,7 +7,3 @@
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("1_hobm2")
 script = ExtResource("2_prcop")
-
-[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1414557734]
-visible = false
-color = Color(0.6313726, 0.7647059, 1, 1)

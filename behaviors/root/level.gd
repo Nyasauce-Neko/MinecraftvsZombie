@@ -33,12 +33,6 @@ enum SlotType{NORMAL,CONVEYOR}
 	set(v):
 		hard_b=v
 		generator.hard_b=v
-@export var readyed:bool=false
-@export var inited:bool=false
-func _init() -> void:
-	if not inited:
-		init()
-		inited=true
 func init() -> void:
 	pass
 signal sunlight_changed(new:int)
@@ -124,10 +118,12 @@ func set_plant(id:StringName,pos:Vector2i,hypnotize:bool) -> Plant:
 		return
 	if area_check(pos):
 		var plant:Plant=load(GlobalConst.plant_scenes[id]).instantiate()
+		plant.init()
 		plant.scene_file_path=""
 		plant.level=self
 		plant.grid_pos=pos
 		battle_node.add_child(plant)
+		plant.ready()
 		if hypnotize:
 			plant.hypnotize()
 		return plant
@@ -147,10 +143,12 @@ func set_zombie(id:StringName,pos:Vector2i,hypnotize:bool) -> Zombie:
 		return
 	if area_check(pos):
 		var zombie:Zombie=load(GlobalConst.zombie_scenes[id]).instantiate()
+		zombie.init()
 		zombie.scene_file_path=""
 		zombie.level=self
 		zombie.position=GlobalFunc.grid_to_world(pos)
 		battle_node.add_child(zombie)
+		zombie.ready()
 		if hypnotize:
 			zombie.hypnotize()
 		return zombie
@@ -209,9 +207,10 @@ func set_zombie_line(id:StringName,line:int) -> Zombie:
 			set_zombie_line(id,i)
 		return
 	var zombie:Zombie=load(GlobalConst.zombie_scenes[id]).instantiate()
+	
 	zombie.scene_file_path=""
 	zombie.level=self
-	zombie.position=GlobalFunc.grid_to_world(Vector2i(length+2,line))
+	zombie.position=GlobalFunc.grid_to_world(Vector2i(length+2,line))+Vector2(GlobalConst.TILE_SIZE/16.0*randf(),0.0)
 	battle_node.add_child(zombie)
 	return zombie
 @warning_ignore("unused_parameter")
@@ -257,6 +256,7 @@ static func get_shield(id:StringName) -> Shield:
 func _ready() -> void:
 	if not is_instance_valid(map_scene) and GlobalConst.map_scenes.has(scene_preset):
 		map_scene=load(GlobalConst.map_scenes[scene_preset]).instantiate()
+		map_scene.init()
 		map_scene.level=self
 		map_scene.set_level()
 		add_child(map_scene)

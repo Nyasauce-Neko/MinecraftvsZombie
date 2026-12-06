@@ -1,5 +1,7 @@
 class_name Combatant
 extends StaticBody2D
+const NORMAL_COLOR:Color=Color(1.0,1.0,1.0,1.0)
+const HIT_COLOR:Color=Color(1.0,0.0,0.0,1.0)
 @export var id:StringName
 @export var level:Level=null
 @export var init_direction:Vector2i
@@ -25,35 +27,30 @@ extends StaticBody2D
 @export var detect_cd:NumContained=NumContained.init_from0(0.1)
 @export var detectable:bool=true
 @export var fliped:bool=false
-@export var dead:bool=false
-@export var inited:bool=false
-@export var readyed:bool=false
+@export var modulate_layers:ColorModified=ColorModified.init(Color(1.0,1.0,1.0,1.0),[])
+@export var hypnotized_modifier:ColorModifier=load(GlobalConst.combatant_modulate_modifiers[&"hypnotize"])
 signal died
 signal hypno
 signal forgive_me
-func _init() -> void:
-	if not inited:
-		init()
-		inited=true
-func _ready() -> void:
-	if not readyed:
-		ready()
-		readyed=true
+signal layer_update(layer:int)
 func beg_for_mercy() -> void:
 	forgive_me.emit()
 func init() -> void:
 	collision_layer=Height.NORMAL
 	collision_mask=Height.PHANTOM
 	direction=init_direction
+func _init() -> void:
 	died.connect(beg_for_mercy)
 	hypno.connect(beg_for_mercy)
 	health.on_floor.connect(_on_health_on_floor)
+	modulate_layers.color_changed.connect(set_modulate_color)
+func _ready() -> void:
+	helmet_bind()
+	shield_bind()
 func ready() -> void:
 	z_index=GlobalFunc.world_to_grid(position).y
 	add_child(effects)
 	effects.position=effect_offset
-	helmet_bind()
-	shield_bind()
 func helmet_bind() -> void:
 	if (not is_instance_valid(helmet)) and has_node(^"Helmet") and $Helmet is Helmet:
 		helmet=$Helmet
@@ -76,13 +73,11 @@ func helmet_update(helmet_id:String) -> void:
 	helmet=Level.get_helmet(helmet_id)
 	if helmet!=null:
 		add_child(helmet)
-		helmet_bind()
 func shield_update(shield_id:String) -> void:
 	shield.queue_free()
 	shield=Level.get_shield(shield_id)
 	if shield!=null:
 		add_child(shield)
-		shield_bind()
 func _process(delta: float) -> void:
 	cd_update(delta)
 func detect() -> bool:
@@ -117,9 +112,9 @@ func take_damage(damage:float,type:StringName) -> void:
 		elif is_instance_valid(helmet):
 			var a:float=minf(damage,helmet.health.now)
 			var b:float=damage-a
-			helmet.take_damage(a,type)
 			if b>0.0:
-				take_damage_body(b,type)
+				helmet.take_damage(a,type)
+			take_damage_body(b,type)
 		else:
 			take_damage_body(damage,type)
 func take_damage_body(damage:float,type:StringName) -> void:
@@ -155,17 +150,15 @@ func apply_effects(new_e:Array[StatusEffect]) -> bool:
 func effect_process(e:ActiveEffect) -> void:
 	pass
 func damage_visual_reaction(s:Node2D) -> void:
-	s.self_modulate=Color(1.0,0.0,0.0)
+	s.self_modulate=HIT_COLOR
 	await get_tree().create_timer(0.1).timeout
-	s.self_modulate=Color(1.0,1.0,1.0)
+	s.self_modulate=NORMAL_COLOR
 func _on_health_on_floor() -> void:
 	die(true)
 func die(spectacular:bool) -> void:
-	if dead:return
 	death_whisper_silent()
 	if spectacular:
 		death_whisper_spectacular()
-	dead=true
 	queue_free()
 func death_whisper_silent() -> void:
 	died.emit()
@@ -204,15 +197,15 @@ func hypnotize() -> void:
 	hypno.emit()
 	if not hypnotized:
 		direction=hypnotized_direction
-		modulate=Color(0.7,0.0,1.0)
+		modulate_layers.add(hypnotized_modifier)
 	else:
 		direction=init_direction
-		modulate=Color(1.0,1.0,1.0)
+		modulate_layers.remove(hypnotized_modifier)
 	fliped=direction.x*init_direction.x<0
 	hypnotized=not hypnotized
 	flip(fliped)
 func flip(b:bool) -> void:
-	if has_node(^"Sprite2D") and($Sprite2D is Sprite2D or $Sprite2D is AnimatedSprite2D):
+	if has_node(^"Sprite2D") and ($Sprite2D is Sprite2D or $Sprite2D is AnimatedSprite2D):
 		$Sprite2D.flip_h=b
 	flip_helmet(b)
 	flip_shield(b)
@@ -230,7 +223,8 @@ func flip(b:bool) -> void:
 			i.target_position.x*=flip_int(b)
 		elif i is Area2D:
 			i.position.x*=flip_int(b)
-func up_or_down(h:int) -> void:
-	collision_layer=h
-	if is_instance_valid(shield):
-		shield.collision_layer=h
+func set_layer(i:int) -> void:
+	collision_layer=i
+	layer_update.emit(i)
+func set_modulate_color(c:Color) -> void:
+	modulate=c

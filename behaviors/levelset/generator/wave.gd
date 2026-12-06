@@ -3,18 +3,21 @@ extends Generator
 @export var before_time:float=25.0
 @export var between_time:float=30.0
 @export var before_big_time:float=50.0
+@export var angry_await_time:float=1.0
+@export var angry_await_time_big:float=5.0
 @export var cd:NumContained
 @export var brainlight:NumTwin
 @export var brainlight_init:int=50
-@export var brainlight_step:int=15
+@export var brainlight_step:int=12
 @export var enemy_pool:Array[StringName]
 @export var enemy_info:Array[CardData]=[]
 @export var w:PackedFloat32Array=[]
 @export var times:NumModified=NumModified.init(1.0,[])
-@export var max_enemies:int
+@export var max_enemies:int=256
 var rng:RandomNumberGenerator=RandomNumberGenerator.new()
-@export var generated:Array[Combatant]
-@export var died:int
+@export var generated:Array[Combatant]=[]
+@export var generated_count:int=0
+@export var all:Array[Combatant]=[]
 @export var flag:Vector2i=Vector2i(2,10):
 	set(v):
 		flag=v
@@ -25,11 +28,22 @@ var rng:RandomNumberGenerator=RandomNumberGenerator.new()
 		now=v
 		$CanvasLayer/Control/Label.text=str(v.x,"/",flag.x)
 		$CanvasLayer/Control/TextureProgressBar.value=v.y
-func _init() -> void:
+func init() -> void:
 	cd=NumContained.init_base(before_time)
 	brainlight=NumTwin.init(brainlight_init)
+func _enter_tree() -> void:
+	for i in generated:
+		i.hypno.connect(_on_soldier_died)
+		i.died.connect(_on_soldier_died)
 func _on_soldier_died():
-	died+=1
+	var a:Array[Combatant]=[]
+	for i in generated:
+		if i.forgive_me.is_connected(_on_soldier_died):
+			i.forgive_me.disconnect(_on_soldier_died)
+		if is_instance_valid(i) and GlobalFunc.is_enemy(i,GlobalConst.Team.FRIEND):
+			a.append(i)
+			i.forgive_me.connect(_on_soldier_died)
+	generated=a
 func get_cost() -> void:
 	var d:CardData
 	for i in enemy_pool:
@@ -48,7 +62,7 @@ func generate_prepare() -> void:
 			if int(brainlight.now)-i.cost<0:
 				w.append(0)
 			else:
-				w.append((2*i.cost*brainlight.base+brainlight.now**2)*i.cost)
+				w.append((2*i.cost*brainlight.base+brainlight.now**2)*(i.cost+brainlight.now))
 		else:
 			w.append(0)
 	s=enemy_pool.size()
@@ -77,7 +91,7 @@ func generate_wave() -> void:
 		if is_instance_valid(i) and i.forgive_me.is_connected(_on_soldier_died):
 			i.forgive_me.disconnect(_on_soldier_died)
 	generated=[]
-	died=0
+	generated_count=0
 	var c:int
 	var f:int
 	brainlight.reset(1.0)
@@ -87,6 +101,7 @@ func generate_wave() -> void:
 		while c>=0 and c<=max_enemies and f<=10:
 			if generate_soldier():
 				c+=1
+				generated_count+=1
 				f=0
 			else:
 				f+=1
@@ -118,6 +133,7 @@ func _process(delta: float) -> void:
 								hard_b_extra=true
 							else:
 								finished=true
+								all=[]
 								for i in level.battle_node.get_children():
 									if i is Combatant:
 										if GlobalFunc.is_enemy(i,GlobalConst.Team.FRIEND):
@@ -134,11 +150,11 @@ func _process(delta: float) -> void:
 			cd.add(-delta)
 			if (not angry) and generated.size()!=0:
 				if now.y==flag.y:
-					if died==generated.size() and cd.now>5:
-						cd.set_value(5)
+					if 0==generated.size() and cd.now>5:
+						cd.set_value(angry_await_time_big)
 						angry=true
-				elif float(died)/float(generated.size())+0.5*cd.get_percentage()>1 and cd.now>1:
-					cd.set_value(1)
+				elif 1-float(generated.size())/float(generated_count)+0.5*cd.get_percentage()>1 and cd.now>1:
+					cd.set_value(angry_await_time)
 					angry=true
 			if now.y==flag.y and cd.get_percentage()<0.5:
 				now.y=0
@@ -146,9 +162,11 @@ func _process(delta: float) -> void:
 func finish() -> void:
 	var b:bool=true
 	if finished:
+		all=[]
 		for i in level.battle_node.get_children():
 			if i is Combatant:
 				if GlobalFunc.is_enemy(i,GlobalConst.Team.FRIEND):
+					all.append(i)
 					b=false
 		if b:
 			level.victory()

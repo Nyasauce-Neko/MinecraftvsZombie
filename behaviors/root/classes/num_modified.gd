@@ -1,21 +1,22 @@
 class_name NumModified
 extends NumTwin
 @export var modifiers:Array[Modifier]=[]
-func modify() -> void:
-	var a:float=base
-	modifiers=modifiers.filter(func(b:Modifier):return b!=null)
-	if modifiers.size()!=0:
-		for i in modifiers:
-			a=i.operation(a)
-	now=a
+func modify() -> float:
+	var r:float=base
+	for i in modifiers:
+		if is_instance_valid(i):
+			r=i.operation(r)
+	now=r
+	return now
 static func init(abase:float=0.0,amodifiers:Array[Modifier]=[]) -> NumModified:
 	var a=new()
-	a.preset(abase)
+	a.base=abase
 	a.modifiers=amodifiers
+	a.modify()
 	return a
-func add_modifier(m:Modifier):
+func add_modifier(m:Modifier) -> float:
 	modifiers.append(m)
-	modify()
-func remove_modifier(m:Modifier):
+	return modify()
+func remove_modifier(m:Modifier) -> float:
 	modifiers.erase(m)
-	modify()
+	return modify()
