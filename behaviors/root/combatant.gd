@@ -28,7 +28,7 @@ const HIT_COLOR:Color=Color(1.0,0.0,0.0,1.0)
 @export var detectable:bool=true
 @export var fliped:bool=false
 @export var modulate_layers:ColorModified=ColorModified.init(Color(1.0,1.0,1.0,1.0),[])
-@export var hypnotized_modifier:ColorModifier=load(GlobalConst.combatant_modulate_modifiers[&"hypnotize"])
+@export var hypnotized_modulate:ColorModifier=load(GlobalConst.combatant_modulate_modifiers[&"hypnotize"])
 @export var racial_rules:Array[RacialRules]
 signal died
 signal hypno
@@ -199,10 +199,10 @@ func hypnotize() -> void:
 	hypno.emit()
 	if not hypnotized:
 		direction=hypnotized_direction
-		modulate_layers.add(hypnotized_modifier)
+		modulate_layers.add(hypnotized_modulate)
 	else:
 		direction=init_direction
-		modulate_layers.remove(hypnotized_modifier)
+		modulate_layers.remove(hypnotized_modulate)
 	fliped=direction.x*init_direction.x<0
 	hypnotized=not hypnotized
 	flip(fliped)

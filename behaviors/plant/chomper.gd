@@ -22,16 +22,10 @@ func detect() -> bool:
 		if is_inside_tree():
 			if not $Sprite2D.is_playing():
 				$Sprite2D.play(&"open")
-			var v:Vector2=Vector2(0.0,0.0)
-			var c:int=0
-			for i in ray_targets[$RayCast2D as RayCast2D].targets:
-				v+=i.position
-				c+=1
-			if c!=0:
-				v/=c
-				v-=position
-				$Teeth.position=v
-				area_detecting($Teeth,true)
+			var v:Vector2=ray_targets[$RayCast2D as RayCast2D].position
+			v-=position
+			$Teeth.position=v
+			area_detecting($Teeth,true)
 	else:
 		if is_inside_tree():
 			if $Sprite2D.is_playing():
