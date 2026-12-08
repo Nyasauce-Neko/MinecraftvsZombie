@@ -91,14 +91,14 @@ const effects:Dictionary[StringName,String]={
 }
 const pictures:Dictionary[StringName,String]={
 	&"mvz:peashooter":"res://assets/textures/plants/peashooter/0.png",
-	&"mvz:sunflower":"res://assets/textures/plants/sunflower.png",
+	&"mvz:sunflower":"res://assets/textures/plants/sunflower/0.png",
 	&"mvz:cherry_bomb":"res://assets/textures/plants/cherry_bomb/0.png",
 	&"mvz:wallnut":"res://assets/textures/plants/wallnut/0.png",
 	&"mvz:potato_mine":"res://assets/textures/plants/potato_mine/1.png",
 	&"mvz:snow_peashooter":"res://assets/textures/plants/snow_peashooter/0.png",
-	&"mvz:chomper":"res://assets/textures/plants/chomper/resting.png",
+	&"mvz:chomper":"res://assets/textures/plants/chomper/0.png",
 	&"mvz:repeater":"res://assets/textures/plants/repeater/0.png",
-	&"mvz:puff_shroom":"res://assets/textures/plants/puff_shroom.png",
+	&"mvz:puff_shroom":"res://assets/textures/plants/puff_shroom/0.png",
 	&"mvz:moonlight_shroom":"res://assets/textures/plants/moonlight_shroom/0.png",
 	&"mvz:ordinary":"res://assets/textures/zombies/ordinary/0.png",
 	&"mvz:conehead":"res://assets/textures/zombies/conehead.png",
@@ -107,8 +107,8 @@ const pictures:Dictionary[StringName,String]={
 	&"mvz:sunlight":"res://assets/textures/supplies/sunlight.png"
 }
 const cd_pictures:Array[String]=[
-	"res://assets/textures/slots/cooldown/need_sunlight.png",
-	"res://assets/textures/slots/cooldown/cool_down.png"
+	"res://assets/textures/slots/cooldown/0.png",
+	"res://assets/textures/slots/cooldown/1.png"
 ]
 const wave_generator_backgrounds:Dictionary[StringName,String]={
 	&"normal":"res://assets/textures/levelset/generator/wave/background/normal.png",

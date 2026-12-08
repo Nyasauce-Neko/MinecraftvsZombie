@@ -34,3 +34,5 @@ func hard_visual_update(theme:String) -> void:
 	pass
 func _on_started() -> void:
 	pass
+func init() -> void:
+	pass

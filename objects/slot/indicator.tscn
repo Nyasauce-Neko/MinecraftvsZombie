@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dbbnf2wjjffwj" path="res://behaviors/slot/indicator.gd" id="1_u2335"]
 [ext_resource type="Texture2D" uid="uid://bmhn81j5ea6oq" path="res://assets/textures/slots/cards/blue.png" id="2_8ln06"]
-[ext_resource type="Texture2D" uid="uid://c4fm2jee4a7ln" path="res://assets/textures/supplies/sunlight.png" id="2_u2335"]
+[ext_resource type="Texture2D" uid="uid://c4fm2jee4a7ln" path="res://assets/textures/supplies/sunlight/1.png" id="2_u2335"]
 [ext_resource type="Texture2D" uid="uid://d0fboflpblmmb" path="res://assets/textures/slots/titles/blue.png" id="4_kolbr"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_bfrrp"]

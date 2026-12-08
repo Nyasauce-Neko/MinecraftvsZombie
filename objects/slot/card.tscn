@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dqfp58swwwf7a"]
 
 [ext_resource type="Script" uid="uid://bcp1uvmhxrqjt" path="res://behaviors/slot/card.gd" id="1_avf78"]
-[ext_resource type="Texture2D" uid="uid://c4fm2jee4a7ln" path="res://assets/textures/supplies/sunlight.png" id="2_5bkb6"]
-[ext_resource type="Texture2D" uid="uid://da6nh4bhv2xss" path="res://assets/textures/slots/cooldown/cool_down.png" id="5_avf78"]
+[ext_resource type="Texture2D" uid="uid://c4fm2jee4a7ln" path="res://assets/textures/supplies/sunlight/1.png" id="2_5bkb6"]
+[ext_resource type="Texture2D" uid="uid://da6nh4bhv2xss" path="res://assets/textures/slots/cooldown/1.png" id="5_avf78"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_bfrrp"]
 line_spacing = 0.0

@@ -1,10 +1,21 @@
 [gd_scene format=3 uid="uid://caiqrkk6kk3lw"]
 
 [ext_resource type="Script" uid="uid://dwodemb4p33sk" path="res://behaviors/plant/puff_shroom.gd" id="1_alswy"]
-[ext_resource type="Texture2D" uid="uid://cx2ria56h3157" path="res://assets/textures/plants/puff_shroom.png" id="1_qt2p6"]
+[ext_resource type="Texture2D" uid="uid://cx2ria56h3157" path="res://assets/textures/plants/puff_shroom/0.png" id="1_qt2p6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aqk2v"]
 size = Vector2(80, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2r0cx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_qt2p6")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="PuffShroom" type="StaticBody2D" unique_id=632539446]
 collision_layer = 0
@@ -18,7 +29,7 @@ shape = SubResource("RectangleShape2D_aqk2v")
 target_position = Vector2(384, 0)
 collision_mask = 0
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1338400112]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=643763982]
 scale = Vector2(6, 6)
-texture = ExtResource("1_qt2p6")
+sprite_frames = SubResource("SpriteFrames_2r0cx")
 offset = Vector2(0, 3)

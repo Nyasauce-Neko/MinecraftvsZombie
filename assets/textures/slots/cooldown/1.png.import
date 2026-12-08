@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cx2ria56h3157"
-path="res://.godot/imported/puff_shroom.png-ac2e0faf370df4351ae7738e3cfeb700.ctex"
+uid="uid://da6nh4bhv2xss"
+path="res://.godot/imported/1.png-cdfd8ed422f5dbffdc996ba94af7e46a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/plants/puff_shroom.png"
-dest_files=["res://.godot/imported/puff_shroom.png-ac2e0faf370df4351ae7738e3cfeb700.ctex"]
+source_file="res://assets/textures/slots/cooldown/1.png"
+dest_files=["res://.godot/imported/1.png-cdfd8ed422f5dbffdc996ba94af7e46a.ctex"]
 
 [params]
 

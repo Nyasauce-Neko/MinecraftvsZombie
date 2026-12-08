@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c3ntd242bn4hw"
-path="res://.godot/imported/sunflower.png-e46bc9b045b545e2e2f4bfc9972ff94a.ctex"
+uid="uid://d0w4wyktmy1fj"
+path="res://.godot/imported/0.png-6ca2ed8f7628d44fb08cbf08802ea9ca.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/plants/sunflower.png"
-dest_files=["res://.godot/imported/sunflower.png-e46bc9b045b545e2e2f4bfc9972ff94a.ctex"]
+source_file="res://assets/textures/plants/chomper/0.png"
+dest_files=["res://.godot/imported/0.png-6ca2ed8f7628d44fb08cbf08802ea9ca.ctex"]
 
 [params]
 

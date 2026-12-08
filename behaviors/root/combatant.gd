@@ -29,6 +29,7 @@ const HIT_COLOR:Color=Color(1.0,0.0,0.0,1.0)
 @export var fliped:bool=false
 @export var modulate_layers:ColorModified=ColorModified.init(Color(1.0,1.0,1.0,1.0),[])
 @export var hypnotized_modifier:ColorModifier=load(GlobalConst.combatant_modulate_modifiers[&"hypnotize"])
+@export var racial_rules:Array[RacialRules]
 signal died
 signal hypno
 signal forgive_me
@@ -135,20 +136,21 @@ func apply_effects(new_e:Array[StatusEffect]) -> bool:
 			if i is ActiveEffect:
 				if i.id==j.id:
 					if i.duration.now<j.duration:
-						i.duration=NumContained.init_base(j.duration)
+						i.duration.change_base(j.duration)
+						i.duration.reset(1.0)
 						r=true
 					p=false
 					break
 		if p:
 			var k:ActiveEffect=j.activate()
 			k.target=self
-			effect_process(k)
+			for i in racial_rules:
+				i.effect_process(k,self)
+			k.apply()
 			effects.add_child(k)
 			r=true
 	return r
 @warning_ignore("unused_parameter")
-func effect_process(e:ActiveEffect) -> void:
-	pass
 func damage_visual_reaction(s:Node2D) -> void:
 	s.self_modulate=HIT_COLOR
 	await get_tree().create_timer(0.1).timeout

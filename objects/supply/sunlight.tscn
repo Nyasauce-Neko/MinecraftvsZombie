@@ -1,7 +1,27 @@
 [gd_scene format=3 uid="uid://ebmiea82jn0y"]
 
-[ext_resource type="Texture2D" uid="uid://c4fm2jee4a7ln" path="res://assets/textures/supplies/sunlight.png" id="1_8j0pb"]
+[ext_resource type="Texture2D" uid="uid://c4fm2jee4a7ln" path="res://assets/textures/supplies/sunlight/1.png" id="1_8j0pb"]
 [ext_resource type="Script" uid="uid://bgj0yfulqdpic" path="res://behaviors/supply/sunlight.gd" id="1_ls77i"]
+[ext_resource type="Texture2D" uid="uid://cf0nl1mhf2jx4" path="res://assets/textures/supplies/sunlight/_1.png" id="3_ywles"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2r0cx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_8j0pb")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ywles")
+}],
+"loop": 1,
+"name": &"reversed",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bd27t"]
 size = Vector2(80, 80)
@@ -9,9 +29,9 @@ size = Vector2(80, 80)
 [node name="Supply" type="Area2D" unique_id=2114514862]
 script = ExtResource("1_ls77i")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=89325894]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1613582654]
 scale = Vector2(5, 5)
-texture = ExtResource("1_8j0pb")
+sprite_frames = SubResource("SpriteFrames_2r0cx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=960350886]
 shape = SubResource("RectangleShape2D_bd27t")

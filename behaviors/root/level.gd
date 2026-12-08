@@ -329,6 +329,7 @@ func generator_set() -> void:
 			generator=load(GlobalConst.generators[generator_type]).instantiate()
 		else:
 			generator=load(GlobalConst.generators[&"mvz:empty"]).instantiate()
+		generator.init()
 		add_child(generator)
 	generator.level=self
 func victory() -> void:

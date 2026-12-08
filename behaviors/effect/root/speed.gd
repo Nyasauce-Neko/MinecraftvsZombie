@@ -1,4 +1,4 @@
-class_name SpeedEffects
+class_name SpeedEffect
 extends ActiveEffect
 @export var modifier:Modifier=Modifier.init(0.0)
 func animation_check() -> AnimatedSprite2D:

@@ -15,3 +15,5 @@ func _process(delta: float) -> void:
 		queue_free()
 	elif duration.is_in_cradle():
 		duration.add(-delta*time_amplifier.now)
+func init() -> void:
+	pass

@@ -1,5 +1,5 @@
 class_name Freeze
-extends SpeedEffects
+extends SpeedEffect
 func _init() -> void:
 	id=&"mvz:freeze"
 	self.modifier=MultiModifier.init(0.0)

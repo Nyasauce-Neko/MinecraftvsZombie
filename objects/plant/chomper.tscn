@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://donmv7qrqf0s"]
 
 [ext_resource type="Script" uid="uid://xhkmxl4fo6ea" path="res://behaviors/plant/chomper.gd" id="1_0ijf1"]
-[ext_resource type="Texture2D" uid="uid://pgv3wjhd7hqv" path="res://assets/textures/plants/chomper/animated.png" id="2_3itt6"]
+[ext_resource type="Texture2D" uid="uid://pgv3wjhd7hqv" path="res://assets/textures/plants/chomper/1.png" id="2_3itt6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aqk2v"]
 size = Vector2(80, 80)

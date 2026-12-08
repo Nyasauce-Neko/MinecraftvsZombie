@@ -1,6 +1,7 @@
 class_name Supply
 extends Area2D
-signal collect(value:int)
+signal collect(v:int)
+signal value_changed(v:int)
 @export var level:Level:
 	set(v):
 		level=v
@@ -11,7 +12,10 @@ signal collect(value:int)
 @export var animation_original_pos:Vector2
 @export var animation_jump_height:float
 @export var collected:bool=false
-@export var value:int
+@export var value:int:
+	set(v):
+		value=v
+		value_changed.emit(v)
 func _on_level_set() -> void:
 	pass
 func init() -> void:

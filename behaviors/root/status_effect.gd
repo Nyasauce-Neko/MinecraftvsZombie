@@ -7,6 +7,7 @@ func activate() -> ActiveEffect:
 	if GlobalConst.effects.has(id):
 		a=load(GlobalConst.effects[id]).instantiate()
 		a.duration=NumContained.init_base(duration)
+		a.init()
 	return a
 static func init(sid:StringName,sduration:float) -> StatusEffect:
 	var a:StatusEffect=StatusEffect.new()

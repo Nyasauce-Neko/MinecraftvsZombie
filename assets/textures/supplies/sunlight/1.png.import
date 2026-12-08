@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://da6nh4bhv2xss"
-path="res://.godot/imported/cool_down.png-c1347e52ed9948464a30eb5f1c5a16b5.ctex"
+uid="uid://c4fm2jee4a7ln"
+path="res://.godot/imported/1.png-0ea8fcb5922876ab3c015f1764edf84a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/slots/cooldown/cool_down.png"
-dest_files=["res://.godot/imported/cool_down.png-c1347e52ed9948464a30eb5f1c5a16b5.ctex"]
+source_file="res://assets/textures/supplies/sunlight/1.png"
+dest_files=["res://.godot/imported/1.png-0ea8fcb5922876ab3c015f1764edf84a.ctex"]
 
 [params]
 
