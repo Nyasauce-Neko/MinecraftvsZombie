@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ColorMultiply" format=3 uid="uid://brl8gpmf70lw6"]
 
-[ext_resource type="Script" uid="uid://dwosbxkn6ehd3" path="res://behaviors/root/classes/color_modifiers/color_multiply.gd" id="1_a2lig"]
+[ext_resource type="Script" uid="uid://dwosbxkn6ehd3" path="res://behaviors/root/resourses/color_modifiers/color_multiply.gd" id="1_a2lig"]
 
 [resource]
 script = ExtResource("1_a2lig")

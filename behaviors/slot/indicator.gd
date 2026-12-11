@@ -7,3 +7,5 @@ func _init() -> void:
 func _pressed() -> void:
 	selected=true
 	selected=false
+func _ready() -> void:
+	pass

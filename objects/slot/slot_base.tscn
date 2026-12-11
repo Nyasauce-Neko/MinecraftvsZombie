@@ -19,7 +19,7 @@ layout_mode = 2
 
 [node name="Card1" parent="PlantSlots" unique_id=645076250 instance=ExtResource("1_wej23")]
 layout_mode = 2
-id = &"mvz:peashooter"
+id = &"mvz:cherry_bomb"
 number = 1
 hypnotized = true
 

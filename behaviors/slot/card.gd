@@ -3,15 +3,7 @@ extends Button
 @export var id:StringName:
 	set(v):
 		id=v
-		if GlobalConst.card_data.has(id):
-			data=load(GlobalConst.card_data[id])
-			if is_instance_valid(data):
-				data_reload()
-		else:
-			data=CardData.new()
-			if is_instance_valid(data):
-				data_reload()
-		picture_reload()
+		reload()
 @export var data:CardData
 @export var cd:NumContained
 @export var sunlight:int
@@ -50,11 +42,10 @@ func rejection(n:int) -> void:
 	if number!=n:
 		selected=false
 func reload() -> void:
-	if GlobalConst.card_data.has(id):
-		data=load(GlobalConst.card_data[id]).duplicate()
+	if (id!=&"") and GlobalConst.card_data.has(id):
+		data=load(GlobalConst.card_data[id]).duplicate_deep(Resource.DeepDuplicateMode.DEEP_DUPLICATE_ALL)
 		data.property_changed.connect(data_reload)
 		data_reload()
-	picture_reload()
 func picture_reload() -> void:
 	if is_inside_tree():
 		if GlobalConst.pictures.has(id):
@@ -65,6 +56,7 @@ func data_reload() -> void:
 	else:
 		cd=NumContained.init_base(data.cd_time)
 	cd.updated.connect(cd_check)
+func data_reload_ready() -> void:
 	if is_inside_tree():
 		$CardBase/Cost.text=str(data.cost)
 		if GlobalConst.card_rarity_pictures.size()>data.rarity:
@@ -97,4 +89,6 @@ func _process(delta: float) -> void:
 		elif cd.is_in_cradle():
 			cd.add(-delta)
 func _ready() -> void:
-	reload()
+	if is_instance_valid(data):
+		data_reload_ready()
+	picture_reload()

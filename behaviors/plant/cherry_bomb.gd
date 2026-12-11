@@ -22,7 +22,6 @@ func skill() -> void:
 	if has_node(^"GPUParticles2D"):
 		var p:GPUParticles2D=$GPUParticles2D
 		p.reparent(level.battle_node,true)
-		p.finished.connect(p.queue_free)
 		p.emitting=true
 	set_off($Area2D)
 	die(false)

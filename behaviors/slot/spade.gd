@@ -5,3 +5,5 @@ func _on_sunlight_changed(new:int):
 	pass
 func _init() -> void:
 	id=""
+func _ready() -> void:
+	pass

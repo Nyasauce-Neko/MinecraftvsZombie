@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c3bkn3qbsyqsy" path="res://assets/textures/plants/cherry_bomb/0.png" id="2_5yrxq"]
 [ext_resource type="Texture2D" uid="uid://tgg22s06h2i6" path="res://assets/textures/plants/cherry_bomb/1.png" id="3_5yrxq"]
 [ext_resource type="Texture2D" uid="uid://cuaukil7ne2g3" path="res://assets/textures/particles/explosion.png" id="4_gsoqi"]
+[ext_resource type="Script" uid="uid://vnjld2nau7nc" path="res://behaviors/root/scenes/explode_particle.gd" id="5_od7gv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gsoqi"]
 size = Vector2(80, 80)
@@ -62,7 +63,7 @@ shape = SubResource("RectangleShape2D_bd27t")
 scale = Vector2(0.25, 0.25)
 sprite_frames = SubResource("SpriteFrames_2r0cx")
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1602941033]
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=551876128]
 material = SubResource("CanvasItemMaterial_4us5e")
 emitting = false
 amount = 64
@@ -71,3 +72,5 @@ lifetime = 0.4
 one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_aiuf2")
+script = ExtResource("5_od7gv")
+metadata/_custom_type_script = "uid://vnjld2nau7nc"

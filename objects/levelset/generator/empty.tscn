@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c2dtfxapw0x11"]
 
-[ext_resource type="Script" uid="uid://cxrpmfk1duv7u" path="res://behaviors/root/generator.gd" id="1_pe6w2"]
+[ext_resource type="Script" uid="uid://cxrpmfk1duv7u" path="res://behaviors/root/scenes/generator.gd" id="1_pe6w2"]
 
 [node name="Generator" type="Node2D" unique_id=135846943]
 script = ExtResource("1_pe6w2")

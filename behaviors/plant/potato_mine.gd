@@ -1,5 +1,6 @@
 class_name PotatoMine
 extends Attacker
+@export var out_of_earth:bool=false
 func init() -> void:
 	super.init()
 	self.id=&"mvz:potato_mine"
@@ -14,6 +15,7 @@ func skill() -> void:
 	$Sprite2D.frame=1
 	$CollisionShape2D.disabled=true
 	$Fuse.monitoring=true
+	out_of_earth=true
 	cd.now=-1
 @warning_ignore("unused_parameter")
 func _physics_process(delta: float) -> void:
@@ -32,3 +34,5 @@ func explode():
 func _on_fuse_body_entered(body: Node2D) -> void:
 	if body is Combatant and GlobalFunc.is_enemy(body,team):
 		explode()
+func death_whisper_spectacular() -> void:
+	explode()
