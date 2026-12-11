@@ -8,7 +8,7 @@ func _on_level_set() -> void:
 func _init() -> void:
 	value_changed.connect(visual_update)
 func visual_update(v:int) -> void:
-	$Sprite2D.animation=reverse(v>0)
+	$Sprite2D.animation=reverse(v>=0)
 func reverse(b:bool) -> StringName:
 	if b:
 		return &"default"

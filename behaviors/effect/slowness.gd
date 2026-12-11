@@ -1,6 +1,6 @@
 class_name Slowness
 extends SpeedEffect
-@export var effect_modulate:ColorModifier=load(GlobalConst.combatant_modulate_modifiers[&"hypnotize"])
+@export var effect_modulate:ColorModifier=load(GlobalConst.combatant_modulate_modifiers[&"slowness"])
 func init() -> void:
 	self.id=&"mvz:slowness"
 	self.modifier=MultiModifier.init(0.5)

@@ -1,6 +1,6 @@
 class_name GlobalState
 static var language:StringName=&"zh_cn"
-static var lang_cache:Dictionary={}
+static var lang_cache:Dictionary[StringName,String]={}
 static var user:StringName=&""
 static func to_dict() -> Dictionary:
 	return {&"language":language,&"user":user}

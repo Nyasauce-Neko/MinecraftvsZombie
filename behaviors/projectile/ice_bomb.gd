@@ -1,5 +1,5 @@
 class_name IceBomb
-extends SnowPea
+extends Projectile
 func init() -> void:
 	super.init()
 	self.id=&"mvz:ice_bomb"
@@ -8,14 +8,18 @@ func init() -> void:
 func _ready() -> void:
 	$Area2D.collision_layer=Height.PHANTOM
 	$Area2D.collision_mask=Height.ALL
-func other_effects(body:Combatant) -> void:
-	explode()
-	super.other_effects(body)
 func explode() -> void:
 	for i in $Area2D.get_overlapping_bodies():
 		if i is Combatant:
 			if GlobalFunc.is_enemy(i,team):
 				i.apply_effects(effects)
-func other_effects_shield(body:Shield) -> void:
+func particle_process() -> void:
+	var s:GPUParticles2D
+	if has_node(^"GPUParticles2D"):
+		s=$GPUParticles2D
+		s.reparent(level.battle_node)
+		s.finished.connect(s.queue_free)
+		s.emitting=true
+func _exit_tree() -> void:
 	explode()
-	super.other_effects_shield(body)
+	particle_process()

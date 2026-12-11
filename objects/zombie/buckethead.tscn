@@ -192,10 +192,12 @@ size = Vector2(50, 50)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hapb1"]
 size = Vector2(50, 50)
 
-[node name="BucketHead" type="StaticBody2D" unique_id=700278788]
+[node name="BucketHead" type="StaticBody2D" unique_id=700278788 node_paths=PackedStringArray("hand", "helmet")]
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_hapb1")
+hand = NodePath("Hand")
+helmet = NodePath("Helmet")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=376830503]
 scale = Vector2(0.25, 0.25)

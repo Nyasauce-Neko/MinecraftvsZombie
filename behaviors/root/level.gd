@@ -53,7 +53,7 @@ func _input(event: InputEvent) -> void:
 						if area_check(pos):
 							if selected_card is Spade:
 								var plant:Plant=place_checker.plant_filter()
-								if is_instance_valid(plant):
+								if is_instance_valid(plant) and plant.team==GlobalConst.Team.FRIEND:
 									plant.die(false)
 								selected_card.selected=false
 							elif terrain_check(pos):
@@ -95,7 +95,7 @@ func terrain_check(pos:Vector2i) -> bool:
 	var l:GlobalConst.TerrainLimit=selected_card.data.terrain_limit
 	var a:Array[Plant]=place_checker.get_overlapping_plants()
 	for i in a:
-		if l==GlobalConst.TerrainLimit.PURPLE and i.id in selected_card.data.base_id:
+		if l==GlobalConst.TerrainLimit.PURPLE and i.id in selected_card.data.base_id.keys() and (i.team==selected_card.data.team)!=(selected_card.data.base_id[i.id]):
 			purple_base_plant=i
 			return true
 		if selected_card.data.plant_type!=GlobalConst.PlantType.NONE and i.plant_type==selected_card.data.plant_type:
@@ -260,14 +260,14 @@ func _ready() -> void:
 		map_scene.level=self
 		map_scene.set_level()
 		add_child(map_scene)
-	if not is_instance_valid(sun):
-		sun=load(GlobalConst.SUN).instantiate()
-		sun.name=&"Sun"
-		sun.level=self
-		add_child(sun)
-		sun.position=GlobalFunc.grid_to_world(Vector2i(0,height+1))
-	map_scene.weather_changed.connect(sun.supply_check)
-	map_scene.weather_changed.emit(map_scene.weather)
+		if not is_instance_valid(sun):
+			sun=load(GlobalConst.SUN).instantiate()
+			sun.name=&"Sun"
+			sun.level=self
+			add_child(sun)
+			sun.position=GlobalFunc.grid_to_world(Vector2i(0,height+1))
+		map_scene.weather_changed.connect(sun.supply_check)
+		map_scene.weather_changed.emit(map_scene.weather)
 	if has_node(^"PlaceChecker") and $PlaceChecker is PlaceChecker:
 		place_checker=$PlaceChecker
 	else:

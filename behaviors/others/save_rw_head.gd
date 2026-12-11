@@ -22,13 +22,3 @@ func load_global_state() -> FileAccess:
 		return f
 	else:
 		return null
-func silk_touch(n:Node,r:Node) -> void:
-	for i in n.get_children(true):
-		i.scene_file_path=""
-		i.owner=r
-		silk_touch(i,r)
-func pack(n:Node) -> PackedScene:
-	silk_touch(n,n)
-	var p:PackedScene=PackedScene.new()
-	p.pack(n)
-	return p

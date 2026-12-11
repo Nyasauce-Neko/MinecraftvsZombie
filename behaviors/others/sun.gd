@@ -7,6 +7,7 @@ func _process(delta: float) -> void:
 	if cd.is_on_floor():
 		if GlobalConst.supply_scenes.has(supply):
 			var s:Supply=load(GlobalConst.supply_scenes[supply]).instantiate()
+			s.init()
 			s.level=level
 			level.battle_node.add_child(s)
 			s.reparent(level.battle_node)

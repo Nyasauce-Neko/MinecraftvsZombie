@@ -22,9 +22,10 @@ signal on_floor()
 		updated.emit()
 static func init(abase:float=0.0,amax:float=0.0,amin:float=0.0) -> NumContained:
 	var a:NumContained=NumContained.new()
-	a.preset(abase)
+	a.base=abase
 	a.vmax=amax
 	a.vmin=amin
+	a.reset(1.0)
 	return a
 static func init_base(abase:float) -> NumContained:
 	return NumContained.init(abase,abase,0)

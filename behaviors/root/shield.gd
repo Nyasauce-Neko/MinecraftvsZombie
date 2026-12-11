@@ -7,12 +7,7 @@ const crack_value:Array[float]=[1.0,0.75,0.5,0.25,0.0]
 @export var immune:Array[StringName]=[]
 @export var sensitive:Array[StringName]=[]
 @export var owner_combatant:Combatant
-@export var inited:bool=false
-func _init() -> void:
-	if not inited:
-		init()
-		inited=true
-func init() -> void:
+func _ready() -> void:
 	health.on_floor.connect(queue_free)
 func take_damage(damage:float,type:StringName):
 	if not (invulnerable or type in immune):
@@ -31,3 +26,5 @@ func damage_visual_reaction(s:AnimatedSprite2D):
 	s.self_modulate=Color(1.0,0.0,0.0)
 	await get_tree().create_timer(0.1).timeout
 	s.self_modulate=Color(1.0,1.0,1.0)
+func init() -> void:
+	pass

@@ -1,3 +1,4 @@
 class_name Fumer
 extends Attacker
-@export var areas:Array[Area2D]=[]
+func attack(area:Area2D,damage:float,type:StringName) -> void:
+	pass

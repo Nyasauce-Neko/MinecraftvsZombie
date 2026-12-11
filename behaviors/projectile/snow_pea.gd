@@ -13,9 +13,5 @@ func particle_process() -> void:
 		s.reparent(level.battle_node)
 		s.finished.connect(s.queue_free)
 		s.emitting=true
-@warning_ignore("unused_parameter")
-func other_effects(body:Combatant) -> void:
-	particle_process()
-@warning_ignore("unused_parameter")
-func other_effects_shield(body:Shield) -> void:
+func _exit_tree() -> void:
 	particle_process()

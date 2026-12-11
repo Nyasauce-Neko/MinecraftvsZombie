@@ -21,6 +21,7 @@ layout_mode = 2
 layout_mode = 2
 id = &"mvz:peashooter"
 number = 1
+hypnotized = true
 
 [node name="Card2" parent="PlantSlots" unique_id=484154471 instance=ExtResource("1_wej23")]
 layout_mode = 2

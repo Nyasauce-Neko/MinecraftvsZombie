@@ -13,8 +13,7 @@ const HIT_COLOR:Color=Color(1.0,0.0,0.0,1.0)
 @export var invulnerable:bool=false
 @export var immune:Array[StringName]=[]
 @export var sensitive:Array[StringName]=[]
-@warning_ignore("int_as_enum_without_cast", "int_as_enum_without_match")
-@export var team:GlobalConst.Team=-1
+@export var team:GlobalConst.Team
 @export var hypnotized:bool=false
 @export var helmet_offset:Vector2
 @export var helmet:Helmet
@@ -40,29 +39,30 @@ func init() -> void:
 	collision_layer=Height.NORMAL
 	collision_mask=Height.PHANTOM
 	direction=init_direction
+	helmet_bind()
+	shield_bind()
 func _init() -> void:
 	died.connect(beg_for_mercy)
 	hypno.connect(beg_for_mercy)
+func _ready() -> void:
 	health.on_floor.connect(_on_health_on_floor)
 	modulate_layers.color_changed.connect(set_modulate_color)
-func _ready() -> void:
-	helmet_bind()
-	shield_bind()
+	if is_instance_valid(helmet):
+		helmet.tree_exiting.connect(_on_helmet_broken)
+	if is_instance_valid(shield):
+		shield.tree_exiting.connect(_on_shield_broken)
 func ready() -> void:
 	z_index=GlobalFunc.world_to_grid(position).y
 	add_child(effects)
 	effects.position=effect_offset
 func helmet_bind() -> void:
-	if (not is_instance_valid(helmet)) and has_node(^"Helmet") and $Helmet is Helmet:
-		helmet=$Helmet
-		helmet.tree_exiting.connect(_on_helmet_broken)
+	if is_instance_valid(helmet):
 		helmet.owner_combatant=self
+		helmet.init()
 func shield_bind() -> void:
-	if (not is_instance_valid(helmet)) and has_node(^"Shield") and $Shield is Shield:
-		shield=$Shield
-		shield.tree_exiting.connect(_on_shield_broken)
-		shield.collision_layer=collision_layer
+	if is_instance_valid(shield):
 		shield.owner_combatant=self
+		shield.init()
 func _on_helmet_broken() -> void:
 	helmet.tree_exiting.disconnect(_on_helmet_broken)
 	helmet=null
@@ -114,8 +114,8 @@ func take_damage(damage:float,type:StringName) -> void:
 			var a:float=minf(damage,helmet.health.now)
 			var b:float=damage-a
 			if b>0.0:
-				helmet.take_damage(a,type)
-			take_damage_body(b,type)
+				take_damage_body(b,type)
+			helmet.take_damage(a,type)
 		else:
 			take_damage_body(damage,type)
 func take_damage_body(damage:float,type:StringName) -> void:
@@ -124,7 +124,7 @@ func take_damage_body(damage:float,type:StringName) -> void:
 			die(true)
 		elif health.is_in_cradle():
 			health.add(-damage)
-			if has_node(^"Sprite2D") and ($Sprite2D is Sprite2D or $Sprite2D is AnimatedSprite2D):
+			if damage>0 and has_node(^"Sprite2D") and ($Sprite2D is Sprite2D or $Sprite2D is AnimatedSprite2D):
 				damage_visual_reaction($Sprite2D)
 func apply_effects(new_e:Array[StatusEffect]) -> bool:
 	var a:Array[Node]=effects.get_children()
@@ -207,8 +207,9 @@ func hypnotize() -> void:
 	hypnotized=not hypnotized
 	flip(fliped)
 func flip(b:bool) -> void:
-	if has_node(^"Sprite2D") and ($Sprite2D is Sprite2D or $Sprite2D is AnimatedSprite2D):
-		$Sprite2D.flip_h=b
+	if has_node(^"Sprite2D"):
+		if $Sprite2D is AnimatedSprite2D:
+			$Sprite2D.flip_h=b
 	flip_helmet(b)
 	flip_shield(b)
 	effects.position.x*=flip_int(b)

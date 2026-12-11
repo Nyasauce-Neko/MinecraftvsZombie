@@ -46,16 +46,15 @@ func plant_filter() -> Plant:
 	var hovering:Plant=null
 	var r:Plant=null
 	for i in a:
-		if i.team==GlobalConst.Team.FRIEND:
-			match i.plant_type:
-				GlobalConst.PlantType.OCCUPY:
-					occupy=i
-				GlobalConst.PlantType.SUPPORT:
-					support=i
-				GlobalConst.PlantType.PROTECT:
-					protect=i
-				GlobalConst.PlantType.HOVERING:
-					hovering=i
+		match i.plant_type:
+			GlobalConst.PlantType.OCCUPY:
+				occupy=i
+			GlobalConst.PlantType.SUPPORT:
+				support=i
+			GlobalConst.PlantType.PROTECT:
+				protect=i
+			GlobalConst.PlantType.HOVERING:
+				hovering=i
 	match click_position:
 		ClickPosition.TOP:
 			if is_instance_valid(hovering):

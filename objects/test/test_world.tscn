@@ -5,6 +5,7 @@
 [node name="TestWorld" type="Node2D" unique_id=783585828]
 script = ExtResource("1_jf6ms")
 sunlight = 500
+scene_preset = &"mvz:grassland_day"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1363804026]
 position = Vector2(576, 256)

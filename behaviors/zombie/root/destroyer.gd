@@ -60,7 +60,7 @@ func _ready() -> void:
 	hand_bind()
 	hand.body_entered.connect(_on_body_entered)
 	hand.body_exited.connect(_on_body_exited)
-	ready()
+	super._ready()
 func hand_bind() -> void:
 	if (not is_instance_valid(hand)) and has_node(^"Hand") and $Hand is Area2D:
 		hand=$Hand

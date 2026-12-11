@@ -25,7 +25,7 @@ static func reload_language() -> void:
 static func translate(key:StringName,noisy:bool=true) -> String:
 	if GlobalState.language==&"":
 		return key
-	var r:String=key
+	var r:StringName=key
 	if GlobalState.lang_cache.has(key):
 		r=GlobalState.lang_cache[key]
 	elif GlobalState.language!=&"zh_cn":
@@ -43,3 +43,13 @@ static func translate(key:StringName,noisy:bool=true) -> String:
 			LogMsg.output(GlobalFunc.translate(&"log.error.global.nonexist_key",false),LogMsg.MsgType.ERROR)
 			LogMsg.output(GlobalFunc.translate(&"log.error.global.no_key_in_zh_cn",false),LogMsg.MsgType.ERROR)
 	return r
+static func silk_touch(n:Node,r:Node) -> void:
+	for i in n.get_children(true):
+		i.scene_file_path=""
+		i.owner=r
+		silk_touch(i,r)
+static func pack(n:Node) -> PackedScene:
+	silk_touch(n,n)
+	var p:PackedScene=PackedScene.new()
+	p.pack(n)
+	return p

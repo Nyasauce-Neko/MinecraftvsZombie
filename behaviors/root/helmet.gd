@@ -7,12 +7,9 @@ const crack_value:Array[float]=[1.0,0.75,0.5,0.25,0.0]
 @export var immune:Array[StringName]=[]
 @export var sensitive:Array[StringName]=[]
 @export var owner_combatant:Combatant
-@export var inited:bool=false
-func _init() -> void:
-	if not inited:
-		init()
-		inited=true
 func init() -> void:
+	pass
+func _ready() -> void:
 	health.on_floor.connect(queue_free)
 func take_damage(damage:float,type:StringName):
 	if not (invulnerable or type in immune):
@@ -20,7 +17,7 @@ func take_damage(damage:float,type:StringName):
 			queue_free()
 		elif health.is_in_cradle():
 			health.add(-damage)
-			if has_node(^"AnimatedSprite2D"):
+			if damage>0 and has_node(^"AnimatedSprite2D"):
 				damage_visual_reaction($AnimatedSprite2D)
 	var a=health.get_percentage()
 	for i in range(crack_value.size()-1):

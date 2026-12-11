@@ -8,7 +8,8 @@ extends Resource
 		property_changed.emit()
 @export var terrain_limit:GlobalConst.TerrainLimit
 @export var terrain_override_admit:bool=true
-@export var base_id:Array[String]
+@export var base_id:Dictionary[StringName,bool]
+@export var team:GlobalConst.Team=GlobalConst.Team.FRIEND
 @export var cost:int:
 	set(v):
 		cost=v

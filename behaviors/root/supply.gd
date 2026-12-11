@@ -2,11 +2,7 @@ class_name Supply
 extends Area2D
 signal collect(v:int)
 signal value_changed(v:int)
-@export var level:Level:
-	set(v):
-		level=v
-		if is_instance_valid(v):
-			_on_level_set()
+@export var level:Level
 @export var auto_pickup:bool=false
 @export var life:NumContained=NumContained.init_base(0.2)
 @export var animation_original_pos:Vector2
@@ -30,12 +26,14 @@ func _input_event(viewport: Viewport, event: InputEvent, shape_idx: int) -> void
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.is_pressed():
 		pickup()
 func pickup() -> void:
+	if is_instance_valid(level):
+		_on_level_set()
 	life.reset(1.0)
 	collected=true
 	animation_original_pos=position
 	collect.emit(value)
 func _process(delta: float) -> void:
-	if not life.is_on_floor():
+	if life.is_in_cradle() and not life.is_on_floor():
 		life.add(-delta*life.base)
 		var t:float=life.get_percentage()
 		if collected:

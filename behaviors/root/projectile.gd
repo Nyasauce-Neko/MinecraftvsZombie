@@ -45,15 +45,7 @@ func trace_detect() -> void:
 			if (not i in hit) and GlobalFunc.is_enemy(i,team) and i.collision_layer&collision_mask:
 				a.append(i)
 	if a.size()!=0:
-		var d1:float=INF
-		var d2:float
-		var t:Combatant
-		for i in a:
-			d2=i.position.distance_squared_to(position)
-			if d2<d1:
-				d1=d2
-				t=i
-		target=t
+		target=tracing_judge(a)
 		target.forgive_me.connect(on_target_beg_for_mercy)
 func on_target_beg_for_mercy() -> void:
 	if is_instance_valid(target):
@@ -63,28 +55,36 @@ func _on_body_entered(body:Node2D) -> void:
 	if body is Combatant:
 		if target==body:
 			target=null
-		if GlobalFunc.is_enemy(body,team) and (not (body in hit)):
-			body.apply_effects(effects)
-			body.take_damage(damage,damage_type)
-			other_effects(body)
-			hit.append(body)
-			if not piercing:
-				queue_free()
+		if combatant_effects(body):
+			queue_free()
 	elif body is Shield:
-		if GlobalFunc.is_enemy(body.owner_combatant,team):
-			body.take_damage(damage,damage_type)
-			other_effects_shield(body)
-			if not piercing:
-				queue_free()
+		if shield_effects(body):
+			queue_free()
 func _on_body_exited(body:Node2D) -> void:
 	if body is Combatant:
 		hit.erase(body)
-@warning_ignore("unused_parameter")
-func other_effects(body:Combatant) -> void:
-	pass
-@warning_ignore("unused_parameter")
-func other_effects_shield(body:Shield) -> void:
-	pass
+func combatant_effects(body:Combatant) -> bool:
+	var b:bool=GlobalFunc.is_enemy(body,team) and (not (body in hit))
+	if b:
+		body.apply_effects(effects)
+		body.take_damage(damage,damage_type)
+		hit.append(body)
+	return b and not piercing
+func shield_effects(body:Shield) -> bool:
+	var b:bool=GlobalFunc.is_enemy(body.owner_combatant,team)
+	if b:
+		body.take_damage(damage,damage_type)
+	return b and not piercing
 func _on_area_entered(area:Area2D) -> void:
 	if area is Boundary:
 		queue_free()
+func tracing_judge(a:Array[Combatant]) -> Combatant:
+	var d1:float=INF
+	var d2:float
+	var t:Combatant=null
+	for i in a:
+		d2=i.position.distance_squared_to(position)
+		if d2<d1:
+			d1=d2
+			t=i
+	return t

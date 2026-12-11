@@ -10,7 +10,7 @@ signal color_changed(new:Color)
 static func init(b:Color,m:Array[ColorModifier]) -> ColorModified:
 	var r:ColorModified=new()
 	r.base=b
-	r.modifier=m
+	r.modifiers=m
 	r.result()
 	return r
 func result() -> Color:

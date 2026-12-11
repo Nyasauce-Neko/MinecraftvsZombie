@@ -15,7 +15,7 @@ func ray_detecting(ray:RayCast2D,allow_undetectable:bool) -> bool:
 			if ray.is_colliding():
 				var i=ray.get_collider()
 				if i is Combatant:
-					if GlobalFunc.is_enemy(i,team):
+					if ray_filter(i):
 						if (allow_undetectable or i.detectable):
 							ray_targets[ray]=i
 							return true
@@ -33,7 +33,7 @@ func area_detecting(area:Area2D,allow_undetectable:bool) -> bool:
 		var ua:Array[Combatant]=[]
 		for i in area.get_overlapping_bodies():
 			if i is Combatant:
-				if GlobalFunc.is_enemy(i,team):
+				if area_filter(i):
 					if (allow_undetectable or i.detectable):
 						a.append(i)
 					else:
@@ -42,3 +42,7 @@ func area_detecting(area:Area2D,allow_undetectable:bool) -> bool:
 		if ua.size()!=0:
 			undetectable_area_targets[area]=TargetArray.init(ua)
 		return a.size()!=0
+func ray_filter(body:Combatant) -> bool:
+	return GlobalFunc.is_enemy(body,team)
+func area_filter(body:Combatant) -> bool:
+	return GlobalFunc.is_enemy(body,team)
